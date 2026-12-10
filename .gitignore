@@ -1,0 +1,16 @@
+# ambiente e caches
+.venv/
+__pycache__/
+*.pyc
+
+# gerados em tempo de execucao (prints, respostas e estado da sessao)
+logs/
+captures/
+runtime/
+
+# configuracao pessoal: tem senhas (rentry) e caminhos deste PC. O modelo e o settings.example.json
+config/settings.json
+config/*.tmp
+
+# binarios do llama.cpp: a Instalacao baixa
+server/

@@ -1,0 +1,44 @@
+{
+  "hotkey": "shift+del",
+  "hotkey_incognito": "shift",
+  "shift_tap_max_ms": 400,
+  "llm": {
+    "base_url": "http://127.0.0.1:8080/v1",
+    "api_key": "",
+    "model": "auto",
+    "model_match": "qwen3.8",
+    "temperature": 0.2,
+    "max_tokens": 4096,
+    "timeout_seconds": 300,
+    "disable_thinking": true
+  },
+  "capture": {
+    "max_image_side": 1600,
+    "save_captures": true,
+    "incognito_region": "corners",
+    "corner_timeout_seconds": 20
+  },
+  "rentry": {
+    "enabled": false,
+    "base_url": "https://rentry.co",
+    "slug": "",
+    "edit_code": "",
+    "captcha_code": "",
+    "timeout_seconds": 15
+  },
+  "server": {
+    "autostart": true,
+    "exe": "server/llama.cpp/llama-server.exe",
+    "model": "",
+    "mmproj": "",
+    "alias": "local-model",
+    "host": "127.0.0.1",
+    "port": 8080,
+    "gpu_layers": 999,
+    "context": 16384,
+    "kv_cache_type": "q8_0",
+    "mtp": false,
+    "extra_args": [],
+    "ready_timeout_seconds": 180
+  }
+}
