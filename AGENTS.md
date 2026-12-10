@@ -21,7 +21,7 @@ App Windows em Python que roda em segundo plano:
 | `Shadowheart.bat` | 9 | Ponto de entrada: `python -m shadowheart.console %*` (`--attach`, `--kill`) |
 | `setup.bat`, `requirements.txt` | — | Cria o venv e instala `pillow` e `pystray` |
 | `config/settings.json` | 36 | Configuração do usuário (atalhos, LLM, captura, servidor) |
-| `config/settings.example.json` | — | Modelo sem senhas versionado no git; copiado para `settings.json` (fora do git) na primeira execução |
+| `.env` | — | Local, fora do git: senhas do rentry, chave da API e caminhos do modelo deste PC (`config.ENV_KEYS`). Criado sozinho; tem prioridade sobre o `settings.json` |
 | `config/prompts.json` | 5 | Prompts do LLM: `system`, `user`, `followup` |
 | `shadowheart/paths.py` | 18 | Todos os caminhos do projeto (constantes) |
 | `shadowheart/config.py` | 41 | `DEFAULT_SETTINGS`, `load_settings()`, `load_prompts()` |
@@ -145,7 +145,7 @@ Shadowheart.bat → console.py (janela CMD, descartável)
 | Novo jeito de escolher a região | `capture.py`, `daemon._on_capture` |
 | Pós-processar o print (redimensionar, recortar, OCR) | `daemon._take` ou `llm.image_to_data_url` |
 | Fazer algo com cada resposta (salvar, copiar, notificar) | `daemon._process` / `daemon._followup`, logo após `llm.chat` |
-| Nova opção de configuração | `config.DEFAULT_SETTINGS` + `config/settings.json` + quem a usa + `settings_catalog.SECTIONS` |
+| Nova opção de configuração | `config.DEFAULT_SETTINGS` + `config/settings.json` + quem a usa + `settings_catalog.SECTIONS` (se for senha ou caminho deste PC, também `config.ENV_KEYS`) |
 | Novo item no menu da bandeja | `daemon._start_tray` + `daemon._pump` |
 | Nova mensagem console → daemon | `daemon._on_ipc` + `console.submit` (ou função irmã) |
 | Mudar o visual do console | `console.Screen` (`header`, `_print`, `draw_input`) |

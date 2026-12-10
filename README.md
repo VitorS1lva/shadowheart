@@ -7,7 +7,7 @@ Tira um print da tela com um atalho e manda para a LLM local, que responde confo
 1. Tenha o Python 3.10 ou mais novo instalado (`winget install Python.Python.3.13`).
 2. Dê dois cliques em **`Shadowheart.bat`**: na primeira vez ele prepara o ambiente sozinho.
 3. No menu, escolha **Instalação** e um dos modelos. Ele baixa o llama.cpp e o modelo para `Área de Trabalho\Shadowheart` e configura tudo.
-4. Ajuste o resto em **Configurações** (atalhos, rentry, servidor). Suas configurações ficam em `config/settings.json`, que não vai para o git; o modelo é o `config/settings.example.json`.
+4. Ajuste o resto em **Configurações** (atalhos, rentry, servidor). As preferências ficam em `config/settings.json`; senhas (rentry, chave da API) e caminhos do modelo ficam no `.env` da pasta do projeto, que é criado sozinho e não vai para o git.
 
 ## Como usar
 

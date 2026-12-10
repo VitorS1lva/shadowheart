@@ -8,8 +8,9 @@ logs/
 captures/
 runtime/
 
-# configuracao pessoal: tem senhas (rentry) e caminhos deste PC. O modelo e o settings.example.json
-config/settings.json
+# senhas e caminhos deste PC (o menu Configuracoes cria e atualiza)
+.env
+.env.tmp
 config/*.tmp
 
 # binarios do llama.cpp: a Instalacao baixa

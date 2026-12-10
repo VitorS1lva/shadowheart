@@ -31,13 +31,13 @@
     "exe": "server/llama.cpp/llama-server.exe",
     "model": "",
     "mmproj": "",
-    "alias": "local-model",
+    "alias": "qwen3.8-27b-abliterated",
     "host": "127.0.0.1",
     "port": 8080,
     "gpu_layers": 999,
     "context": 16384,
     "kv_cache_type": "q8_0",
-    "mtp": false,
+    "mtp": true,
     "extra_args": [],
     "ready_timeout_seconds": 180
   }

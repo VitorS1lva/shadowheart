@@ -3,7 +3,6 @@ area de trabalho, confere as dependencias do Python e aponta o settings.json par
 
 Downloads retomaveis: o arquivo vai para <nome>.part e so e renomeado quando o tamanho bate.
 """
-import json
 import shutil
 import subprocess
 import sys
@@ -15,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-from .paths import ROOT, SETTINGS_FILE, desktop_dir, portable_path
+from .paths import ROOT, desktop_dir, portable_path
 
 LLAMA_BUILD = "b13132"
 LLAMA_ZIP_URL = (f"https://github.com/ggml-org/llama.cpp/releases/download/{LLAMA_BUILD}/"
@@ -210,15 +209,15 @@ def ensure_python_deps(progress: Progress) -> None:
 
 
 def write_settings(opt: ModelOption, exe: Path, model: Path, mmproj: Path) -> None:
-    data = json.loads(SETTINGS_FILE.read_text(encoding="utf-8-sig")) if SETTINGS_FILE.exists() else {}
-    srv = data.setdefault("server", {})
-    srv.update({"autostart": True, "exe": portable_path(exe), "model": portable_path(model),
-                "mmproj": portable_path(mmproj), "alias": opt.key, "mtp": opt.mtp})
-    llm = data.setdefault("llm", {})
-    llm.update({"model": "auto", "model_match": opt.key})
-    tmp = SETTINGS_FILE.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(SETTINGS_FILE)
+    """Caminhos vao para o .env (sao deste PC); o resto vai para o settings.json."""
+    from .config import save_setting
+    save_setting(("server", "exe"), portable_path(exe))
+    save_setting(("server", "model"), portable_path(model))
+    save_setting(("server", "mmproj"), portable_path(mmproj))
+    for path, value in ((("server", "autostart"), True), (("server", "alias"), opt.key),
+                        (("server", "mtp"), opt.mtp), (("llm", "model"), "auto"),
+                        (("llm", "model_match"), opt.key)):
+        save_setting(path, value)
 
 
 def write_launcher(base: Path) -> None:
@@ -283,7 +282,7 @@ def install(opt: ModelOption, progress: InstallProgress, base: Path | None = Non
     download(mmproj_url, mmproj, "Visão (mmproj)", file_step(3, mmproj))
     download(model_url, model, f"Modelo {opt.title}", file_step(4, model))
     overall.done = overall.total
-    step(5)("Gravando o settings.json", 0, 0, 0)
+    step(5)("Gravando a configuração (.env e settings.json)", 0, 0, 0)
     write_settings(opt, exe, model, mmproj)
     step(6)("Criando o atalho na pasta", 0, 0, 0)
     write_launcher(base)

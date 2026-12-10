@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
 SETTINGS_FILE = CONFIG_DIR / "settings.json"
+ENV_FILE = ROOT / ".env"  # senhas e caminhos deste PC (fora do git)
 PROMPTS_FILE = CONFIG_DIR / "prompts.json"
 ASSETS_DIR = ROOT / "assets"
 ICON_PNG = ASSETS_DIR / "ninja_white.png"

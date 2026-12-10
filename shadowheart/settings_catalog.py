@@ -41,6 +41,7 @@ SECTIONS: list[tuple[str, list[Param]]] = [
     ]),
     ("Servidor local", [
         Param(("server", "autostart"), "Iniciar o llama-server junto", "Desligado = use um servidor seu em \"Endereço da IA\".", "bool", restart=True),
+        Param(("server", "exe"), "Arquivo do llama-server.exe", "Caminho do servidor do llama.cpp neste PC.", "str", restart=True),
         Param(("server", "model"), "Arquivo do modelo (.gguf)", "Caminho completo do modelo.", "str", restart=True),
         Param(("server", "mmproj"), "Arquivo de visão (mmproj)", "Caminho do mmproj; vazio desliga a visão.", "str", restart=True),
         Param(("server", "gpu_layers"), "Camadas na GPU", "999 = tudo na GPU. Diminua se faltar VRAM.", "int", restart=True),

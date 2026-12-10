@@ -338,7 +338,7 @@ def main_menu(screen: Screen) -> str | None:
 def settings_flow(screen: Screen) -> None:
     """Lista os parametros com o valor atual; Enter pede o valor novo e grava no settings.json."""
     from . import settings_catalog as cat
-    from .config import get_setting, load_settings, save_setting
+    from .config import ENV_BY_PATH, get_setting, load_settings, save_setting
     rows: list = []  # str = titulo de secao, Param = linha selecionavel
     for section, params in cat.SECTIONS:
         rows.append(section)
@@ -350,7 +350,7 @@ def settings_flow(screen: Screen) -> None:
         cols, term_rows = shutil.get_terminal_size((120, 30))
         screen.lines.clear()
         screen.redraw()
-        screen.message(c("1;97", "  Configurações") + c("38;5;244", "  (valem no próximo print; ⟳ = reinicie a sessão)"))
+        screen.message(c("1;97", "  Configurações") + c("38;5;244", "  (valem no próximo print; ⟳ = reinicie a sessão; 🔒 = salvo no .env, só neste PC)"))
         sel = selectable[pos]
         room = max(5, term_rows - screen.top - 6)
         first = min(max(0, sel - room // 2), max(0, len(rows) - room))
@@ -362,7 +362,7 @@ def settings_flow(screen: Screen) -> None:
                 continue
             active = i == sel
             value = cat.fmt(r, get_setting(settings, r.path))
-            label = (r.label + (" ⟳" if r.restart else "")).ljust(width)[:width]
+            label = (r.label + (" ⟳" if r.restart else "") + (" 🔒" if r.path in ENV_BY_PATH else "")).ljust(width)[:width]
             vmax = max(8, cols - width - 10)
             value = value if len(value) <= vmax else "…" + value[-(vmax - 1):]
             mark = c("1;38;5;197", " ❯ ") if active else "   "
