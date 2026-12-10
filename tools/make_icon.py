@@ -26,6 +26,11 @@ def main() -> None:
     icon = icon.resize((256, 256), Image.LANCZOS)
 
     icon.save(ROOT / "assets" / "ninja_white.png")
+
+    # Versao carmesim em alta resolucao para o README (aparece no tema claro e no escuro).
+    logo = Image.new("RGBA", (canvas, canvas), (214, 40, 86, 0))
+    logo.putalpha(mask)
+    logo.resize((512, 512), Image.LANCZOS).save(ROOT / "assets" / "ninja.png")
     icon.save(
         ROOT / "assets" / "ninja_white.ico",
         sizes=[(16, 16), (20, 20), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
