@@ -364,7 +364,8 @@ class Daemon:
         if not cfg.get("enabled"):
             return
         stamp = datetime.now().strftime("%d/%m %H:%M")
-        lines = [f"# {APP_NAME} — print {n}", "", f"*Sessão `{self.session}` · {stamp}*"]
+        lines = [f"![{APP_NAME}]({cfg['header_image']})", ""] if cfg.get("header_image") else []
+        lines += [f"# {APP_NAME} — print {n}", "", f"*Sessão `{self.session}` · {stamp}*"]
         if pergunta:
             lines += ["", f"**Pergunta:** {pergunta}"]
         lines += ["", answer]

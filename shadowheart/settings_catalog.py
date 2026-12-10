@@ -37,6 +37,7 @@ SECTIONS: list[tuple[str, list[Param]]] = [
         Param(("rentry", "slug"), "Página (slug)", "Final do endereço: rentry.co/<slug>.", "str"),
         Param(("rentry", "edit_code"), "Senha da página (edit code)", "A senha definida ao criar a página.", "str"),
         Param(("rentry", "captcha_code"), "Código do captcha", "Só é usado se o rentry bloquear a página por senhas erradas.", "str"),
+        Param(("rentry", "header_image"), "Imagem do topo da página", "Endereço de uma imagem (banner); vazio = sem imagem.", "str"),
         Param(("rentry", "timeout_seconds"), "Tempo limite (s)", "Desiste da publicação depois disso.", "int"),
     ]),
     ("Servidor local", [

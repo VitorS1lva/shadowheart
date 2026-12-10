@@ -24,7 +24,8 @@
     "slug": "",
     "edit_code": "",
     "captcha_code": "",
-    "timeout_seconds": 15
+    "timeout_seconds": 15,
+    "header_image": "https://raw.githubusercontent.com/VitorS1lva/shadowheart/main/assets/rentry_header.png"
   },
   "server": {
     "autostart": true,

@@ -21,7 +21,7 @@ from pathlib import Path
 
 from . import APP_NAME, win
 from .logger import new_log_path
-from .paths import ICON_ICO, ROOT, STATE_FILE, VENV_PYTHONW
+from .paths import ICON_ICO, ICON_PNG, ROOT, STATE_FILE, VENV_PYTHONW
 
 ESC = "\x1b["
 RESET = ESC + "0m"
@@ -61,8 +61,50 @@ FONT = {
     "R": ["██████╗ ", "██╔══██╗", "██████╔╝", "██╔══██╗", "██║  ██║", "╚═╝  ╚═╝"],
     "T": ["████████╗", "╚══██╔══╝", "   ██║   ", "   ██║   ", "   ██║   ", "   ╚═╝   "],
 }
+NINJA_ROWS = 12  # linhas de texto do ninja no cabecalho (cada linha = 2 pixels na vertical)
+
+
+def ninja_art(rows: int = NINJA_ROWS) -> tuple[list[str], int]:
+    """Desenha o icone do ninja (assets/ninja_white.png) com meio-blocos e cores de 24 bits:
+    cada caractere mostra 2 pixels quadrados (em cima e embaixo), com tons de cinza nas bordas.
+    Devolve (linhas com ANSI, largura visivel). Sem a imagem, usa o desenho simples em texto."""
+    try:
+        from PIL import Image
+        img = Image.open(ICON_PNG).convert("RGBA")
+        img = img.crop(img.getbbox() or (0, 0, *img.size))
+        h = rows * 2
+        w = max(1, round(img.width * h / img.height))
+        alpha = img.getchannel("A").resize((w, h), Image.LANCZOS)
+    except (OSError, ValueError):
+        return [ln.center(17) for ln in NINJA], 17
+    px = alpha.load()
+
+    def shade(a: int) -> str:
+        v = 70 + a * 185 // 255  # borda cinza, miolo branco
+        return f"{v};{v};{v}"
+
+    lines = []
+    for y in range(0, h, 2):
+        out_ln = []
+        for x in range(w):
+            top, bot = px[x, y], px[x, y + 1]
+            if top < 40 and bot < 40:
+                out_ln.append(" ")
+            elif bot < 40:
+                out_ln.append(f"{ESC}38;2;{shade(top)}m▀{RESET}")
+            elif top < 40:
+                out_ln.append(f"{ESC}38;2;{shade(bot)}m▄{RESET}")
+            else:
+                out_ln.append(f"{ESC}38;2;{shade(top)};48;2;{shade(bot)}m▀{RESET}")
+        lines.append("".join(out_ln))
+    return lines, w
+
+
 TITLE_ROWS = ["".join(FONT[ch][i] for ch in "SHADOWHEART") for i in range(6)]
 TITLE_COLORS = ["38;5;203", "38;5;197", "38;5;161", "38;5;125", "38;5;89", "38;5;53"]
+
+
+NINJA_ART = ninja_art()
 
 
 def c(code: str, text: str) -> str:
@@ -94,11 +136,15 @@ class Screen:
     def header(self, cols: int) -> list[str]:
         rule = c("38;5;238", "━" * cols)
         rows = [rule]
-        big_width = len(NINJA[0]) + 3 + len(TITLE_ROWS[0])
+        art, art_w = NINJA_ART
+        big_width = art_w + 4 + len(TITLE_ROWS[0])
         if cols >= big_width + 2:
             pad = " " * ((cols - big_width) // 2)
-            for i in range(6):
-                rows.append(pad + c("97", NINJA[i]) + "   " + c(TITLE_COLORS[i], TITLE_ROWS[i]))
+            first = (len(art) - len(TITLE_ROWS)) // 2  # titulo centralizado na altura do ninja
+            for i, ln in enumerate(art):
+                t = i - first
+                title = c(TITLE_COLORS[t], TITLE_ROWS[t]) if 0 <= t < len(TITLE_ROWS) else ""
+                rows.append(pad + ln + "    " + title)
         else:
             title = f"◆  {APP_NAME.upper()}  ◆"
             rows.append(" " * max(0, (cols - len(title)) // 2) + c("1;38;5;197", title))

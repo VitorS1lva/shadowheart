@@ -27,7 +27,8 @@ DEFAULT_SETTINGS = {
     "capture": {"max_image_side": 1600, "save_captures": True, "incognito_region": "corners",
                 "corner_timeout_seconds": 20},
     "rentry": {"enabled": False, "base_url": "https://rentry.co", "slug": "",
-               "edit_code": "", "captcha_code": "", "timeout_seconds": 15},
+               "edit_code": "", "captcha_code": "", "timeout_seconds": 15,
+               "header_image": "https://raw.githubusercontent.com/VitorS1lva/shadowheart/main/assets/rentry_header.png"},
     "server": {
         "autostart": True, "exe": "server/llama.cpp/llama-server.exe", "model": "", "mmproj": "",
         "alias": "local-model", "host": "127.0.0.1", "port": 8080, "gpu_layers": 999, "context": 16384,
